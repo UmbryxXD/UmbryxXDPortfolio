@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Power Core // Skills</title>
+<meta name="description" content="Umbryx skills: Python, Discord bots, AI assistants, APIs, databases and backend.">
+<meta name="theme-color" content="#02070b">
+<meta property="og:title" content="Power Core // Skills"><meta property="og:description" content="Umbryx skills: Python, Discord bots, AI assistants, APIs, databases and backend."><meta property="og:image" content="assets/img/zenvyx-logo.png">
+<link rel="icon" id="fav" href="assets/img/favicon-cyan.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script>/* set theme + intro state before first paint */
+(function(){try{if(localStorage.getItem('ux-mode')==='red')document.documentElement.setAttribute('data-mode','red')}catch(e){}
+try{if(!sessionStorage.getItem('ux-booted')&&!/[?&]noboot/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('booting')}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="skills">
+<main id="main">
+<section class="pagehead"><div class="wrap">
+<div class="crumb"><b>UMBRYX</b> // SYS-05 / POWER CORE</div>
+<h1 class="rv">Power <span class="hl">core</span></h1><p class="lead rv">Skills I am practicing and the XP bars to prove it. Always charging.</p></div></section>
+<section class="sec"><div class="wrap split">
+ <div class="panel rv"><span class="tagline">// Skill radar</span><svg class="radar" id="radar" viewBox="-200 -135 400 270" role="img" aria-label="Radar chart of skill levels"></svg></div>
+ <div class="panel rv"><span class="tagline">// XP bars</span><div class="mrow"><div class="ml"><span>Python</span><span>70%</span></div><div class="bar"><i data-w="70"></i></div></div><div class="mrow"><div class="ml"><span>Discord bots</span><span>85%</span></div><div class="bar"><i data-w="85"></i></div></div><div class="mrow"><div class="ml"><span>AI assistants</span><span>72%</span></div><div class="bar"><i data-w="72"></i></div></div><div class="mrow"><div class="ml"><span>Moderation systems</span><span>80%</span></div><div class="bar"><i data-w="80"></i></div></div><div class="mrow"><div class="ml"><span>APIs</span><span>58%</span></div><div class="bar"><i data-w="58"></i></div></div><div class="mrow"><div class="ml"><span>Databases</span><span>55%</span></div><div class="bar"><i data-w="55"></i></div></div><div class="mrow"><div class="ml"><span>Backend</span><span>52%</span></div><div class="bar"><i data-w="52"></i></div></div><div class="mrow"><div class="ml"><span>Problem solving</span><span>88%</span></div><div class="bar"><i data-w="88"></i></div></div></div></div></section>
+<section class="sec"><div class="wrap"><div class="sh rv"><div><div class="kick">// Currently charging</div><h2>Learning queue.</h2></div></div>
+ <div class="g3"><div class="panel hov rv"><h3>Python</h3><p>Cleaner structure, async patterns and bigger projects.</p></div><div class="panel hov rv"><h3>APIs and databases</h3><p>Stronger backends so projects stay fast and reliable.</p></div><div class="panel hov rv"><h3>AI models</h3><p>How models work and how to build assistants on top of them.</p></div></div></div></section>
+<section class="sec"><div class="wrap"><div class="panel rv" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;justify-content:space-between"><div><span class="tagline">// Overall level</span><div class="big">LVL <span data-count="7">0</span></div></div><p style="max-width:480px">Self-assessed, pending approval from the board of directors. The board is also me.</p></div></div></section>
+
+</main>
+<script src="assets/js/site.js"></script>
+<script>
+(function(){const S=[["Python", 70], ["Discord bots", 85], ["AI assistants", 72], ["Moderation systems", 80], ["APIs", 58], ["Databases", 55], ["Backend", 52], ["Problem solving", 88]],R=88,n=S.length;let g='';
+for(let k=1;k<=4;k++){g+='<polygon fill="none" stroke="var(--cd)" points="'+S.map((_,i)=>{const a=i/n*6.283-1.5708;return (Math.cos(a)*R*k/4).toFixed(1)+','+(Math.sin(a)*R*k/4).toFixed(1)}).join(' ')+'"/>'}
+S.forEach((s,i)=>{const a=i/n*6.283-1.5708;g+='<line x1="0" y1="0" x2="'+Math.cos(a)*R+'" y2="'+Math.sin(a)*R+'" stroke="var(--cd)"/><text x="'+Math.cos(a)*(R+14)+'" y="'+(Math.sin(a)*(R+14)+3)+'" text-anchor="'+(Math.abs(Math.cos(a))<.2?'middle':Math.cos(a)>0?'start':'end')+'">'+s[0].replace('Moderation systems','Moderation').replace('AI assistants','AI assist').replace('Problem solving','Problem solve')+'</text>'});
+const pts=S.map((s,i)=>{const a=i/n*6.283-1.5708;return (Math.cos(a)*R*s[1]/100).toFixed(1)+','+(Math.sin(a)*R*s[1]/100).toFixed(1)}).join(' ');
+g+='<polygon id="rp" points="'+S.map(()=>'0,0').join(' ')+'" fill="var(--cd)" stroke="var(--c)" stroke-width="2" style="filter:drop-shadow(0 0 8px var(--c));transition:all 1.4s cubic-bezier(.2,.8,.2,1)"/>';
+document.getElementById('radar').innerHTML=g;setTimeout(()=>document.getElementById('rp').setAttribute('points',pts),600)})();
+</script>
+</body>
+</html>

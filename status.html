@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagnostics // System Status</title>
+<meta name="description" content="Simulated live telemetry for the Umbryx systems.">
+<meta name="theme-color" content="#02070b">
+<meta property="og:title" content="Diagnostics // System Status"><meta property="og:description" content="Simulated live telemetry for the Umbryx systems."><meta property="og:image" content="assets/img/zenvyx-logo.png">
+<link rel="icon" id="fav" href="assets/img/favicon-cyan.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script>/* set theme + intro state before first paint */
+(function(){try{if(localStorage.getItem('ux-mode')==='red')document.documentElement.setAttribute('data-mode','red')}catch(e){}
+try{if(!sessionStorage.getItem('ux-booted')&&!/[?&]noboot/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('booting')}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="status">
+<main id="main">
+<section class="pagehead"><div class="wrap">
+<div class="crumb"><b>UMBRYX</b> // SYS-10 / DIAGNOSTICS</div>
+<h1 class="rv"><span class="hl">Diagnostics</span></h1><p class="lead rv">Live-looking telemetry for the whole fleet. Demo data: the numbers are generated in your browser for show, not read from the real bot.</p></div></section>
+<section class="sec"><div class="wrap"><div class="g4" id="gauges"></div>
+<div class="g2" style="margin-top:18px"><div class="panel rv"><span class="tagline">// Event log (simulated)</span><div class="evlog" id="evlog"></div></div>
+<div class="panel rv"><span class="tagline">// Subsystems</span>
+ <div class="mrow"><div class="ml"><span>Gateway</span><span>NOMINAL</span></div><div class="bar"><i data-w="97"></i></div></div>
+ <div class="mrow"><div class="ml"><span>Cog loader</span><span>NOMINAL</span></div><div class="bar"><i data-w="100"></i></div></div>
+ <div class="mrow"><div class="ml"><span>Music engine</span><span>NOMINAL</span></div><div class="bar"><i data-w="91"></i></div></div>
+ <div class="mrow"><div class="ml"><span>Jarvis link</span><span>STANDBY</span></div><div class="bar"><i data-w="64"></i></div></div>
+ <div class="mrow"><div class="ml"><span>Coffee supply</span><span>LOW</span></div><div class="bar"><i data-w="23"></i></div></div></div></div></div></section>
+
+</main>
+<script src="assets/js/site.js"></script>
+<script>
+const G=[['Gateway ping','ms',30,70],['Cogs loaded','',24,24],['Memory','%',30,60],['CPU','%',5,40]];
+const gw=document.getElementById('gauges');gw.innerHTML=G.map((g,i)=>`<div class="panel rv"><span class="tagline">${g[0]}</span><div class="live-n" id="gv${i}">--</div><canvas class="spark" id="sp${i}" width="300" height="70"></canvas></div>`).join('');UX.$$('#gauges .panel').forEach(p=>UX.observe(p));
+const H=G.map(()=>Array(40).fill(0).map(()=>0));let col=getComputedStyle(document.documentElement).getPropertyValue('--c').trim();UX.onMode(()=>col=getComputedStyle(document.documentElement).getPropertyValue('--c').trim());
+function tick(){G.forEach((g,i)=>{const v=g[2]===g[3]?g[2]:UX.rnd(g[2],g[3]);H[i].push(v);H[i].shift();document.getElementById('gv'+i).textContent=Math.round(v)+g[1];
+ const c=document.getElementById('sp'+i).getContext('2d');c.clearRect(0,0,300,70);c.strokeStyle=col;c.lineWidth=2;c.beginPath();H[i].forEach((y,k)=>{const mx=Math.max(g[3]*1.2,1),py=66-(y/mx)*60;k?c.lineTo(k*300/39,py):c.moveTo(0,py)});c.stroke()})}
+tick();setInterval(tick,900);
+const ev=document.getElementById('evlog'),E=['gateway heartbeat acknowledged','cog "moderation" healthy','cog "music" healthy','ticket panel refreshed','jarvis link: standby','cache warmed','shard check complete','scheduled task executed','coffee level: dangerously low'];
+function log(){const d=document.createElement('div');d.innerHTML='<b>['+new Date().toTimeString().slice(0,8)+']</b> '+UX.pick(E);ev.prepend(d);if(ev.children.length>12)ev.lastChild.remove()}
+for(let i=0;i<6;i++)log();setInterval(log,1700);
+</script>
+</body>
+</html>

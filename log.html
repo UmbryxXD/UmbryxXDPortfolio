@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mission Log // Timeline</title>
+<meta name="description" content="Timeline and roadmap for Umbryx: past missions and future upgrades.">
+<meta name="theme-color" content="#02070b">
+<meta property="og:title" content="Mission Log // Timeline"><meta property="og:description" content="Timeline and roadmap for Umbryx: past missions and future upgrades."><meta property="og:image" content="assets/img/zenvyx-logo.png">
+<link rel="icon" id="fav" href="assets/img/favicon-cyan.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script>/* set theme + intro state before first paint */
+(function(){try{if(localStorage.getItem('ux-mode')==='red')document.documentElement.setAttribute('data-mode','red')}catch(e){}
+try{if(!sessionStorage.getItem('ux-booted')&&!/[?&]noboot/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('booting')}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="log">
+<main id="main">
+<section class="pagehead"><div class="wrap">
+<div class="crumb"><b>UMBRYX</b> // SYS-08 / MISSION LOG</div>
+<h1 class="rv">Mission <span class="hl">log</span></h1><p class="lead rv">The journey so far and the upgrades queued next.</p></div></section>
+<section class="sec"><div class="wrap" style="max-width:860px"><div class="tl" id="tl"><div class="fill"></div>
+<div class="panel ev rv"><div class="d">LOG 001</div><h3 style="margin:6px 0 8px">First line of Python</h3><p>It printed hello world. The world said nothing back. Progress.</p></div><div class="panel ev rv"><div class="d">LOG 014</div><h3 style="margin:6px 0 8px">Zenvyx is born</h3><p>A tiny bot with a handful of commands and big plans.</p></div><div class="panel ev rv"><div class="d">LOG 038</div><h3 style="margin:6px 0 8px">Cogs and chaos</h3><p>Commands grow past the hundreds. Time to organise everything into cogs.</p></div><div class="panel ev rv"><div class="d">LOG 071</div><h3 style="margin:6px 0 8px">Zenvyx goes public</h3><p>Moderation, music, fun and management, ready for any server.</p></div><div class="panel ev rv"><div class="d">LOG 089</div><h3 style="margin:6px 0 8px">The voice experiments</h3><p>Zenvyx AI learns to talk out loud. Jarvis starts to take shape.</p></div><div class="panel ev rv"><div class="d">LOG 104</div><h3 style="margin:6px 0 8px">Cyan protocol</h3><p>The whole site and bot get the Jarvis treatment. Purple retires to the archive.</p></div></div></div></section>
+<section class="sec"><div class="wrap"><div class="sh rv"><div><div class="kick">// Future upgrades</div><h2>Roadmap.</h2></div><p>Grind, learn, repeat.</p></div>
+<div class="g4"><div class="panel hov rv"><span class="tagline">Q+1</span><h3>AI models</h3><p>Better knowledge of how models work and how to build assistants on top of them.</p></div><div class="panel hov rv"><span class="tagline">Q+2</span><h3>Discord bots</h3><p>Voice features, moderation tools and a deeper cog library.</p></div><div class="panel hov rv"><span class="tagline">Q+3</span><h3>Backend</h3><p>Stronger databases and APIs so everything stays fast and reliable.</p></div><div class="panel hov rv"><span class="tagline">Long range</span><h3>Career path</h3><p>Software development, with dermatology kept as a contingency plan.</p></div></div></div></section>
+
+</main>
+<script src="assets/js/site.js"></script>
+<script>
+const tl=document.getElementById('tl');function f(){const r=tl.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.6-r.top)/r.height));tl.style.setProperty('--fill',(p*100)+'%')}addEventListener('scroll',f,{passive:true});f();
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Armory // Umbryx</title>
+<meta name="description" content="Every build by Umbryx: Zenvyx, Zenvyx AI and Jarvis, plus a few classified projects.">
+<meta name="theme-color" content="#02070b">
+<meta property="og:title" content="Armory // Umbryx"><meta property="og:description" content="Every build by Umbryx: Zenvyx, Zenvyx AI and Jarvis, plus a few classified projects."><meta property="og:image" content="assets/img/zenvyx-logo.png">
+<link rel="icon" id="fav" href="assets/img/favicon-cyan.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script>/* set theme + intro state before first paint */
+(function(){try{if(localStorage.getItem('ux-mode')==='red')document.documentElement.setAttribute('data-mode','red')}catch(e){}
+try{if(!sessionStorage.getItem('ux-booted')&&!/[?&]noboot/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('booting')}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="projects">
+<main id="main">
+<section class="pagehead"><div class="wrap">
+<div class="crumb"><b>UMBRYX</b> // SYS-02 / ARMORY</div>
+<h1 class="rv">The <span class="hl">Armory</span></h1><p class="lead rv">Everything on the build bench, public and private. Filter by clearance.</p></div></section>
+<section class="sec"><div class="wrap">
+ <div class="tabs rv" id="tabs"><button class="tab on" data-f="all">All</button><button class="tab" data-f="public">Public</button><button class="tab" data-f="private">Private</button><button class="tab" data-f="classified">Classified</button></div>
+ <div class="g3" id="pj">
+ <article class="panel hov proj rv" data-cat="public"><div class="sym">Z</div><span class="chip live">Live · Public</span><h3 style="margin-top:14px;font-size:22px">Zenvyx</h3><span class="tagline">All-in-one Discord bot</span><p>An all-in-one Discord bot that handles the serious and the fun parts of running a server.</p><ul class="list" style="margin:16px 0 20px"><li>Moderation</li><li>Music</li><li>Fun commands</li><li>Server management</li></ul><a class="btn solid sm" href="https://discord.com/oauth2/authorize?client_id=1557282550869663756" target="_blank" rel="noopener">Add to Discord ↗</a> <a class="btn sm" href="zenvyx.html">Specs</a></article>
+ <article class="panel hov proj rv" data-cat="private"><div class="sym">AI</div><span class="chip priv">Private</span><h3 style="margin-top:14px;font-size:22px">Zenvyx AI</h3><span class="tagline">AI chatbot + voice</span><p>An AI chatbot you can also talk to out loud, built for Discord.</p><ul class="list" style="margin:16px 0 20px"><li>AI chatbot</li><li>Voice assistant</li></ul><span class="chip priv">🔒 Private build</span></article>
+ <article class="panel hov proj rv" data-cat="private"><div class="sym">J</div><span class="chip priv">Private</span><h3 style="margin-top:14px;font-size:22px">Jarvis</h3><span class="tagline">PC voice assistant</span><p>A voice assistant for the computer that chats, automates tasks and controls the PC.</p><ul class="list" style="margin:16px 0 20px"><li>Chatbot</li><li>PC automation</li><li>PC control</li><li>Voice assistant</li></ul><a class="btn sm" href="jarvis.html">Inside the core</a></article>
+ <article class="panel hov proj rv" data-cat="classified"><div class="sym">?</div><span class="chip red">Classified</span><h3 style="margin-top:14px;font-size:22px">Project <span class="redact">Nebula</span></h3><span class="tagline">Status: classified</span><p>Details are <span class="redact">redacted by order of the board</span>. Hover to peek. (It is a concept. Nothing to see yet.)</p><ul class="list" style="margin:16px 0 20px"><li>Codename only</li><li>Clearance required</li></ul><span class="chip red">Access denied</span></article>
+ <article class="panel hov proj rv" data-cat="classified"><div class="sym">?</div><span class="chip red">Classified</span><h3 style="margin-top:14px;font-size:22px">Project <span class="redact">Aegis</span></h3><span class="tagline">Status: classified</span><p>A <span class="redact">security-flavoured experiment</span> that exists mostly in a notebook for now.</p><ul class="list" style="margin:16px 0 20px"><li>Concept stage</li><li>Notebook sketches</li></ul><span class="chip red">Access denied</span></article>
+ <article class="panel hov proj rv" data-cat="classified"><div class="sym">?</div><span class="chip red">Classified</span><h3 style="margin-top:14px;font-size:22px">Project <span class="redact">Phantom</span></h3><span class="tagline">Status: classified</span><p>Something <span class="redact">dashboard-shaped</span> is brewing. Watch the Workshop page for leaks.</p><ul class="list" style="margin:16px 0 20px"><li>Idea stage</li><li>Coming eventually</li></ul><a class="btn sm" href="lab.html">Check the Workshop</a></article>
+ </div></div></section>
+
+</main>
+<script src="assets/js/site.js"></script>
+<script>
+const tabs=UX.$$('#tabs .tab'),cards=UX.$$('#pj .proj');
+tabs.forEach(t=>t.onclick=()=>{tabs.forEach(x=>x.classList.toggle('on',x===t));UX.Snd.click();cards.forEach(c=>c.classList.toggle('hide',t.dataset.f!=='all'&&c.dataset.cat!==t.dataset.f))});
+</script>
+</body>
+</html>

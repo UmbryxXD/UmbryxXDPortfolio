@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Protocols // Settings & Shortcuts</title>
+<meta name="description" content="Keyboard shortcuts, theme and sound settings, and easter eggs.">
+<meta name="theme-color" content="#02070b">
+<meta property="og:title" content="Protocols // Settings & Shortcuts"><meta property="og:description" content="Keyboard shortcuts, theme and sound settings, and easter eggs."><meta property="og:image" content="assets/img/zenvyx-logo.png">
+<link rel="icon" id="fav" href="assets/img/favicon-cyan.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script>/* set theme + intro state before first paint */
+(function(){try{if(localStorage.getItem('ux-mode')==='red')document.documentElement.setAttribute('data-mode','red')}catch(e){}
+try{if(!sessionStorage.getItem('ux-booted')&&!/[?&]noboot/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('booting')}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="protocols">
+<main id="main">
+<section class="pagehead"><div class="wrap">
+<div class="crumb"><b>UMBRYX</b> // SYS-11 / PROTOCOLS</div>
+<h1 class="rv"><span class="hl">Protocols</span></h1><p class="lead rv">Settings, shortcuts and a few things I will not spoil.</p></div></section>
+<section class="sec"><div class="wrap split">
+ <div class="panel rv"><span class="tagline">// Controls</span><h3>Interface settings</h3><div class="sw" style="margin-top:10px">
+  <button class="btn sm" data-sync="mode" id="pMode" aria-pressed="false">Toggle combat mode</button>
+  <button class="btn sm" data-sync="sound" id="pSound" aria-pressed="false">Toggle sound</button>
+  <button class="btn sm" data-sync="voice" id="pVoice" aria-pressed="false">Toggle Jarvis voice</button>
+  <button class="btn sm ghost" id="pBoot">Replay boot sequence</button></div>
+  <p style="margin-top:16px;font-size:16px">Settings are remembered in this browser. The intro plays once per session and can be skipped with Esc.</p></div>
+ <div class="panel rv"><span class="tagline">// Keyboard</span><h3>Shortcuts</h3>
+  <div class="krow"><span>Switch Jarvis / Combat mode</span><kbd>M</kbd></div><div class="krow"><span>Toggle sound</span><kbd>S</kbd></div><div class="krow"><span>Open Jarvis assistant</span><kbd>J</kbd></div><div class="krow"><span>Open systems index</span><kbd>G</kbd></div><div class="krow"><span>Replay boot sequence</span><kbd>B</kbd></div><div class="krow"><span>Close any panel</span><kbd>Esc</kbd></div></div></div></section>
+<section class="sec"><div class="wrap split"><div class="panel rv"><span class="tagline">// Jarvis terminal</span><h3>Things to type</h3><ul class="list"><li><span class="mono hl">help</span> shows every command</li><li><span class="mono hl">go zenvyx</span> teleports you to a page</li><li><span class="mono hl">suit up</span> / <span class="mono hl">stand down</span></li><li><span class="mono hl">joke</span>, <span class="mono hl">time</span>, <span class="mono hl">status</span>, <span class="mono hl">invite</span></li></ul></div>
+ <div class="panel rv"><span class="tagline">// Classified</span><h3>Easter eggs</h3><p>There is a house party protocol hidden here. Try typing a certain word to Jarvis. Or an old-school cheat code on your keyboard.</p><button class="btn sm" style="margin-top:14px" id="pParty">Initiate house party</button></div></div></section>
+
+</main>
+<script src="assets/js/site.js"></script>
+<script>
+pMode.onclick=e=>{const r=e.currentTarget.getBoundingClientRect();UX.toggleMode({x:r.left+r.width/2,y:r.top+r.height/2})};
+pSound.onclick=()=>{UX.Snd.set(!UX.Snd.on);if(UX.Snd.on)UX.Snd.chime()};pVoice.onclick=()=>{UX.Jv.set(!UX.Jv.on);UX.Jv.speak('Voice output enabled, sir.')};
+pBoot.onclick=()=>UX.replayBoot();pParty.onclick=()=>UX.party();
+</script>
+</body>
+</html>

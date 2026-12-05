@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mark Series // Upgrade History</title>
+<meta name="description" content="Mark I to Mark VII: the evolution of Zenvyx and its upgrades.">
+<meta name="theme-color" content="#02070b">
+<meta property="og:title" content="Mark Series // Upgrade History"><meta property="og:description" content="Mark I to Mark VII: the evolution of Zenvyx and its upgrades."><meta property="og:image" content="assets/img/zenvyx-logo.png">
+<link rel="icon" id="fav" href="assets/img/favicon-cyan.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script>/* set theme + intro state before first paint */
+(function(){try{if(localStorage.getItem('ux-mode')==='red')document.documentElement.setAttribute('data-mode','red')}catch(e){}
+try{if(!sessionStorage.getItem('ux-booted')&&!/[?&]noboot/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('booting')}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="marks">
+<main id="main">
+<section class="pagehead"><div class="wrap">
+<div class="crumb"><b>UMBRYX</b> // SYS-07 / MARK SERIES</div>
+<h1 class="rv">Mark <span class="hl">Series</span></h1><p class="lead rv">Every great build ships in iterations. Select an upgrade to inspect it.</p></div></section>
+<section class="sec"><div class="wrap"><div class="marks rv"><div class="mrail" id="mrail"></div>
+ <div class="panel mdetail"><div class="hex"><svg viewBox="0 0 200 200"><polygon points="100,6 182,53 182,147 100,194 18,147 18,53" fill="none" stroke="var(--c)" stroke-width="2" style="filter:drop-shadow(0 0 8px var(--c))"/><polygon points="100,26 164,63 164,137 100,174 36,137 36,63" fill="var(--cdd)" stroke="var(--cd)"/><circle cx="100" cy="100" r="92" fill="none" stroke="var(--c)" stroke-dasharray="2 8" opacity=".6" style="transform-origin:100px 100px;animation:spin 30s linear infinite"/></svg><b id="mnum">I</b></div>
+ <div><span class="tagline" id="mtag"></span><h3 id="mname" style="font-size:28px"></h3><p id="mdesc" style="margin:10px 0 16px;font-size:19px"></p><ul class="list" id="mfeat" style="margin-bottom:18px"></ul><div class="mrow"><div class="ml"><span>Power output</span><span id="mpct"></span></div><div class="bar"><i id="mbar"></i></div></div></div></div></div></div></section>
+
+</main>
+<script src="assets/js/site.js"></script>
+<script>
+const M=[["I", "Prototype", "The first bot", "A handful of commands, a prefix and a lot of print statements.", ["Basic commands", "Hard-coded everything"], 12], ["II", "Guardian", "Moderation online", "Bans, kicks, mutes, warns and logs: the server gets a security system.", ["Mod tools", "Case history"], 28], ["III", "Maestro", "Music arrives", "Voice channels get a DJ with queue, loop and filters.", ["Music engine", "Playlists"], 41], ["IV", "Modular", "Cogs everywhere", "Everything is split into cogs. Hundreds of commands, still organised.", ["Cog architecture", "600+ commands"], 63], ["V", "Concierge", "Tickets and management", "Ticket panels, roles and server tools for serious communities.", ["Tickets", "Server management"], 78], ["VI", "Neural", "AI link", "Zenvyx AI: a chatbot you can talk to out loud.", ["AI chatbot", "Voice replies"], 90], ["VII", "Protocol", "Jarvis era (in progress)", "Staff suite rebuild, PC assistant link and the whole cyan makeover.", ["Staff v2", "Jarvis link"], 100]],rail=document.getElementById('mrail');
+rail.innerHTML=M.map((m,i)=>`<button data-i="${i}"><i>MK-${m[0]}</i><span>${m[1]}</span></button>`).join('');
+function sel(i){UX.$$('button',rail).forEach((b,j)=>b.classList.toggle('on',j===i));const m=M[i];document.getElementById('mnum').textContent=m[0];document.getElementById('mtag').textContent='// MARK '+m[0]+' · '+m[2];
+document.getElementById('mname').textContent=m[1];document.getElementById('mdesc').textContent=m[3];document.getElementById('mfeat').innerHTML=m[4].map(f=>'<li>'+f+'</li>').join('');document.getElementById('mpct').textContent=m[5]+'%';document.getElementById('mbar').style.width=m[5]+'%'}
+rail.onclick=e=>{const b=e.target.closest('button');if(b){UX.Snd.click();sel(+b.dataset.i)}};sel(6);
+addEventListener('keydown',e=>{if(UX.$('.sysmenu.open'))return;const on=UX.$$('button',rail).findIndex(b=>b.classList.contains('on'));if(e.key==='ArrowRight'||e.key==='ArrowDown'){if(on<6)sel(on+1)}if(e.key==='ArrowLeft'||e.key==='ArrowUp'){if(on>0)sel(on-1)}});
+</script>
+</body>
+</html>

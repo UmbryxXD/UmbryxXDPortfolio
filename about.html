@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dossier // Umbryx</title>
+<meta name="description" content="About Umbryx: chill, introverted builder of Discord bots and AI assistants.">
+<meta name="theme-color" content="#02070b">
+<meta property="og:title" content="Dossier // Umbryx"><meta property="og:description" content="About Umbryx: chill, introverted builder of Discord bots and AI assistants."><meta property="og:image" content="assets/img/zenvyx-logo.png">
+<link rel="icon" id="fav" href="assets/img/favicon-cyan.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script>/* set theme + intro state before first paint */
+(function(){try{if(localStorage.getItem('ux-mode')==='red')document.documentElement.setAttribute('data-mode','red')}catch(e){}
+try{if(!sessionStorage.getItem('ux-booted')&&!/[?&]noboot/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('booting')}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="about">
+<main id="main">
+<section class="pagehead"><div class="wrap">
+<div class="crumb"><b>UMBRYX</b> // SYS-01 / DOSSIER</div>
+<h1 class="rv">Subject: <span class="hl">Umbryx</span></h1><p class="lead rv">Personnel file. Clearance level: visitor. Some details are redacted for dramatic effect.</p></div></section>
+<section class="sec"><div class="wrap split">
+ <article class="panel rv"><div class="idcard">
+  <div class="ph"><img src="assets/img/umbryx-pfp.webp" alt="Umbryx profile picture"></div>
+  <dl><dt>Codename</dt><dd>Umbryx</dd><dt>Classification</dt><dd>Builder / Developer / Grinder</dd><dt>Affiliation</dt><dd>Umbryx Industries</dd><dt>Status</dt><dd class="hl">Leveling up</dd><dt>Clearance</dt><dd>LVL 7 (self-assigned)</dd></dl></div></article>
+ <article class="panel rv"><span class="tagline">// Biography</span><h3>Curious by nature. Builder by choice.</h3>
+  <p style="color:var(--w)">Chill, a little introverted, and happiest when I'm grinding on something and leveling up. I build Discord bots, moderation bots and AI assistants, and I'm getting deeper into backend, databases and APIs while I learn Python and put together useful software.</p>
+  <div class="rule"></div><p>Built the first bot at a desk, with a laptop and way too much determination. The suit is optional. The cyan is not.</p></article>
+</div></section>
+<section class="sec"><div class="wrap"><div class="sh rv"><div><div class="kick">// Quick facts</div><h2>Intel summary.</h2></div></div>
+ <div class="g3" id="facts"></div></div></section>
+<section class="sec"><div class="wrap split">
+ <div class="rv"><div class="sh rv"><div><div class="kick">// Attribute scan</div><h2>Stat sheet.</h2></div></div>
+  <div class="panel">
+   <div class="mrow"><div class="ml"><span>Intelligence</span><span>94%</span></div><div class="bar"><i data-w="94"></i></div></div>
+   <div class="mrow"><div class="ml"><span>Grind</span><span>99%</span></div><div class="bar"><i data-w="99"></i></div></div>
+   <div class="mrow"><div class="ml"><span>Chill</span><span>88%</span></div><div class="bar"><i data-w="88"></i></div></div>
+   <div class="mrow"><div class="ml"><span>Introversion</span><span>76%</span></div><div class="bar"><i data-w="76"></i></div></div>
+   <div class="mrow"><div class="ml"><span>Mathematics</span><span>12% (we do not talk about it)</span></div><div class="bar"><i data-w="12"></i></div></div></div></div>
+ <div class="rv"><div class="panel"><span class="tagline">// Off the clock</span><h3>Side quests</h3><ul class="list"><li>Blox Fruits: grind, level up, repeat</li><li>Tinkering with new bot features at 2 AM</li><li>Naming things with the letter Z</li><li>Eyeing a future in software development (or dermatology, plan B)</li></ul></div></div>
+</div></section>
+
+</main>
+<script src="assets/js/site.js"></script>
+<script>
+const F=[['Favorite colors','Purple + black (cyan on this site)'],['Favorite game','Blox Fruits'],['Playstyle','Grind, level up, get stronger'],['Vibe','Chill, a little introverted'],['Learning','Python, APIs, backend'],['Not a fan of','Mathematics']];
+document.getElementById('facts').innerHTML=F.map(f=>`<div class="fact rv"><small>${f[0]}</small><b>${f[1]}</b></div>`).join('');
+UX.$$('#facts .rv').forEach(e=>UX.observe(e));
+</script>
+</body>
+</html>

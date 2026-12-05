@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>J.A.R.V.I.S. // Voice Assistant Core</title>
+<meta name="description" content="Jarvis: a voice assistant for the PC that chats, automates tasks and controls the computer.">
+<meta name="theme-color" content="#02070b">
+<meta property="og:title" content="J.A.R.V.I.S. // Voice Assistant Core"><meta property="og:description" content="Jarvis: a voice assistant for the PC that chats, automates tasks and controls the computer."><meta property="og:image" content="assets/img/zenvyx-logo.png">
+<link rel="icon" id="fav" href="assets/img/favicon-cyan.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script>/* set theme + intro state before first paint */
+(function(){try{if(localStorage.getItem('ux-mode')==='red')document.documentElement.setAttribute('data-mode','red')}catch(e){}
+try{if(!sessionStorage.getItem('ux-booted')&&!/[?&]noboot/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('booting')}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="jarvis">
+<main id="main">
+<section class="pagehead"><div class="wrap">
+<div class="crumb"><b>UMBRYX</b> // SYS-04 / JARVIS</div>
+<h1 class="rv"><span class="hl">J.A.R.V.I.S.</span> core</h1><p class="lead rv">A voice assistant for the computer: it chats, automates tasks and controls the PC. This is a private build, so the demo below is simulated.</p></div></section>
+<section class="sec"><div class="wrap split">
+ <div class="panel rv" style="text-align:center"><span class="tagline">// Voice link</span><button class="mic" id="mic" aria-label="Start voice demo (simulated)">🎙</button>
+  <canvas id="wave" width="600" height="90"></canvas><p id="micst" style="margin:12px 0 0;font:14px var(--f-m)">Tap the mic to run a simulated voice command.</p></div>
+ <div class="term rv"><div class="th"><i></i><i></i><i></i>&nbsp; jarvis // session</div><div class="tb" id="jterm" style="min-height:300px"></div></div></div></section>
+<section class="sec"><div class="wrap"><div class="sh rv"><div><div class="kick">// Signal chain</div><h2>How a command flows.</h2></div><p>Mic to action in five stages. Simulated architecture for show.</p></div>
+ <div class="pipe rv" id="pipe"><div class="node">Voice in<small>mic capture</small></div><div class="node">Speech to text<small>words</small></div><div class="node">Brain<small>chat + intent</small></div><div class="node">Tools<small>PC actions</small></div><div class="node">Voice out<small>spoken reply</small></div></div></div></section>
+<section class="sec"><div class="wrap"><div class="sh rv"><div><div class="kick">// Capabilities</div><h2>What it does.</h2></div></div>
+ <div class="g4"><div class="panel hov rv"><h3>Chatbot</h3><p>Talks back, answers questions, keeps the conversation going.</p></div><div class="panel hov rv"><h3>Voice assistant</h3><p>Hands-free control: just say what you want.</p></div><div class="panel hov rv"><h3>PC automation</h3><p>Runs repetitive tasks so you do not have to.</p></div><div class="panel hov rv"><h3>PC control</h3><p>Opens apps, adjusts settings and drives the machine.</p></div></div></div></section>
+
+</main>
+<script src="assets/js/site.js"></script>
+<script>
+const mic=document.getElementById('mic'),st=document.getElementById('micst'),jt=document.getElementById('jterm'),cv=document.getElementById('wave'),cx=cv.getContext('2d'),nodes=UX.$$('#pipe .node');
+let live=false,col='#19e3ff';UX.onMode(()=>{col=getComputedStyle(document.documentElement).getPropertyValue('--c').trim()});col=getComputedStyle(document.documentElement).getPropertyValue('--c').trim()||col;
+(function w(t){cx.clearRect(0,0,600,90);cx.strokeStyle=col;cx.lineWidth=2;cx.beginPath();for(let x=0;x<=600;x+=4){const a=live?30:3;const y=45+Math.sin(x*.04+t/120)*a*Math.sin(x*.011+t/400)+Math.sin(x*.13+t/60)*(live?8:0);x?cx.lineTo(x,y):cx.moveTo(x,y)}cx.stroke();requestAnimationFrame(w)})(0);
+const D=[['open spotify and play my focus playlist','Opening Spotify and starting your focus playlist.'],['lower the volume to thirty percent','Volume set to thirty percent.'],['what is on my to do list','You have three items. Finish the ticket cog is first.'],['good night jarvis','Good night, sir. Shutting down non-essential systems.']];let di=0,busy=false;
+function line(c,t){const d=document.createElement('div');d.className=c;jt.append(d);jt.scrollTop=1e6;return UX.typeInto(d,t,14)}
+mic.onclick=async()=>{if(busy)return;busy=true;live=true;mic.classList.add('live');const[q,a]=D[di++%D.length];UX.Snd.beep();st.textContent='Listening…';nodes[0].classList.add('act');
+ await UX.sleep(1400);live=false;mic.classList.remove('live');st.textContent='Processing…';
+ for(let i=1;i<4;i++){nodes.forEach((n,j)=>n.classList.toggle('act',j===i));await UX.sleep(550)}
+ await line('p','you  ▸ '+q);nodes.forEach((n,j)=>n.classList.toggle('act',j===4));await line('o','jarvis ▸ '+a);UX.Jv.speak(a);
+ nodes.forEach(n=>n.classList.remove('act'));st.textContent='Done. Tap again for another command.';busy=false};
+line('m','// simulated demo. jarvis is a private build.');
+</script>
+</body>
+</html>

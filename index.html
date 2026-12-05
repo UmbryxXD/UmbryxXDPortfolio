@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UMBRYX // J.A.R.V.I.S. Command Center</title>
+<meta name="description" content="Umbryx: Discord bot developer and AI assistant builder. Iron Man inspired portfolio with a Jarvis HUD.">
+<meta name="theme-color" content="#02070b">
+<meta property="og:title" content="UMBRYX // J.A.R.V.I.S. Command Center"><meta property="og:description" content="Umbryx: Discord bot developer and AI assistant builder. Iron Man inspired portfolio with a Jarvis HUD."><meta property="og:image" content="assets/img/zenvyx-logo.png">
+<link rel="icon" id="fav" href="assets/img/favicon-cyan.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script>/* set theme + intro state before first paint */
+(function(){try{if(localStorage.getItem('ux-mode')==='red')document.documentElement.setAttribute('data-mode','red')}catch(e){}
+try{if(!sessionStorage.getItem('ux-booted')&&!/[?&]noboot/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('booting')}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home">
+<main id="main">
+
+<header class="wrap hero">
+ <div>
+  <div class="greet" id="greet">GOOD EVENING, SIR.</div>
+  <h1><span class="sc" id="nm">UMBRYX</span></h1>
+  <p class="role">&gt; <b id="role"></b><i class="caret"></i></p>
+  <p class="lead">Genius, builder, part-time Tony Stark. I make Discord bots and AI assistants, and I'm leveling up on Python, APIs and backend. Welcome to the command center.</p>
+  <div class="cta"><a class="btn solid" href="projects.html">Enter the armory</a><a class="btn" href="https://discord.com/oauth2/authorize?client_id=1557282550869663756" target="_blank" rel="noopener">Add Zenvyx ↗</a><button class="btn ghost" id="heroMode" type="button">Combat mode</button></div>
+  <div class="statrow">
+   <div class="stat"><b data-count="600" data-suffix="+">0</b><span>Bot commands</span></div>
+   <div class="stat"><b data-count="3">0</b><span>Active builds</span></div>
+   <div class="stat"><b data-count="13">0</b><span>Systems online</span></div>
+   <div class="stat"><b>∞</b><span>Grind</span></div>
+  </div>
+ </div>
+ <div class="vis"><div class="reactor" id="reactor">
+  <svg class="rg d" viewBox="0 0 200 200"><circle cx="100" cy="100" r="99" fill="none" stroke="var(--c)" stroke-width="1.5" stroke-dasharray="1 6"/></svg>
+  <svg class="rg a" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="none" stroke="var(--c)" stroke-width="7" stroke-dasharray="44 9"/><circle cx="100" cy="100" r="88" fill="none" stroke="var(--c)" stroke-width="1.5" stroke-dasharray="1.5 4.5"/></svg>
+  <svg class="rg b" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="none" stroke="var(--c)" stroke-width="3" stroke-dasharray="80 25 30 45"/></svg>
+  <svg class="rg c" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="none" stroke="var(--c)" stroke-width="1" stroke-dasharray="2 3"/></svg>
+  <div class="core"><img src="assets/img/zenvyx-logo.gif" alt="Zenvyx logo: a glowing Z with a crown inside a circular HUD ring" width="480" height="480"></div>
+  <div class="scan"></div>
+  <div class="tag t1"><i>CORE</i> ZENVYX ONLINE</div><div class="tag t2"><i>LINK</i> J.A.R.V.I.S. ACTIVE</div><div class="tag t3"><i>PWR</i> 100%</div>
+ </div></div>
+</header>
+<div class="ticker"><div class="tr" id="tick"></div></div>
+
+<section class="sec"><div class="wrap">
+ <div class="sh rv"><div><div class="kick">// 00 — Systems index</div><h2>Choose a system.</h2></div><p>Twelve more pages to explore. Press <b class="hl">G</b> anywhere to open the full index.</p></div>
+ <div class="g4" id="tiles"></div>
+</div></section>
+
+<section class="sec"><div class="wrap split">
+ <div class="rv"><div class="kick">// Featured build</div><h2 style="font-size:clamp(28px,4.4vw,52px);margin:14px 0 16px">Zenvyx<br><span class="hl">All-in-one bot.</span></h2>
+  <p style="font-size:20px;max-width:520px">Moderation, music, fun and server management in one bot, with 600+ commands organised into modular cogs. Live and ready for your server.</p>
+  <div class="cta" style="margin-top:24px"><a class="btn solid" href="https://discord.com/oauth2/authorize?client_id=1557282550869663756" target="_blank" rel="noopener">Add to Discord ↗</a><a class="btn" href="zenvyx.html">Full specs</a></div></div>
+ <div class="term rv"><div class="th"><i></i><i></i><i></i>&nbsp; zenvyx // console</div><div class="tb" id="homeTerm"></div></div>
+</div></section>
+
+</main>
+<script src="assets/js/site.js"></script>
+<script>
+(function(){const U=UX;
+const hr=new Date().getHours();document.getElementById('greet').textContent=(hr<5?'IT IS RATHER LATE, SIR.':hr<12?'GOOD MORNING, SIR.':hr<17?'GOOD AFTERNOON, SIR.':'GOOD EVENING, SIR.');
+U.ready.then(()=>{U.scramble(document.getElementById('nm'),'UMBRYX',1100);});
+U.typer(document.getElementById('role'),['Discord bot developer','AI assistant builder','backend learner','Python grinder','part-time genius']);
+document.getElementById('heroMode').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();U.toggleMode({x:r.left+r.width/2,y:r.top+r.height/2})};
+const T=['Discord bots','AI assistants','Python','APIs','Databases','Moderation','Music','Voice control','Automation','Grind mode'];
+document.getElementById('tick').innerHTML=[...T,...T].map(t=>'<span>'+t+'</span>').join('');
+document.getElementById('tiles').innerHTML=U.PAGES.filter(p=>p.id!=='home').map((p,i)=>`<a class="panel hov tile rv" href="${p.f}" style="--d:${(i%4)*80}ms"><span class="n">SYS-${p.n}</span><h3>${p.t}</h3><p>${p.s}</p><span class="go">ACCESS</span></a>`).join('');
+U.$$('#tiles .panel').forEach(p=>U.observe(p));
+const rc=document.getElementById('reactor');if(!U.reduce)addEventListener('pointermove',e=>{rc.style.setProperty('--px',(e.clientX/innerWidth*2-1).toFixed(2));rc.style.setProperty('--py',(e.clientY/innerHeight*2-1).toFixed(2))});
+const lines=[['p','$ zenvyx --status'],['o','✔ gateway connected'],['o','✔ 600+ commands loaded (cogs)'],['m','  moderation · music · fun · management'],['p','$ zenvyx help'],['w','→ use the prefix + a command. Example: [p]help']];
+const tb=document.getElementById('homeTerm');let li=0;
+function nxt(){if(li>=lines.length){li=0;setTimeout(()=>{tb.innerHTML='';nxt()},4000);return}const[c,t]=lines[li++];const d=document.createElement('div');d.className=c;tb.append(d);U.typeInto(d,t,18).then(()=>setTimeout(nxt,350))}
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();nxt()}}).observe(tb);
+})();
+</script>
+</body>
+</html>

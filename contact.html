@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Secure Comms // Contact Umbryx</title>
+<meta name="description" content="Open a channel to Umbryx: Discord, GitHub or send a message.">
+<meta name="theme-color" content="#02070b">
+<meta property="og:title" content="Secure Comms // Contact Umbryx"><meta property="og:description" content="Open a channel to Umbryx: Discord, GitHub or send a message."><meta property="og:image" content="assets/img/zenvyx-logo.png">
+<link rel="icon" id="fav" href="assets/img/favicon-cyan.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script>/* set theme + intro state before first paint */
+(function(){try{if(localStorage.getItem('ux-mode')==='red')document.documentElement.setAttribute('data-mode','red')}catch(e){}
+try{if(!sessionStorage.getItem('ux-booted')&&!/[?&]noboot/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('booting')}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="contact">
+<main id="main">
+<section class="pagehead"><div class="wrap">
+<div class="crumb"><b>UMBRYX</b> // SYS-12 / SECURE COMMS</div>
+<h1 class="rv">Secure <span class="hl">comms</span></h1><p class="lead rv">Have an idea, a bug report or a bot to build? Open a channel.</p></div></section>
+<section class="sec"><div class="wrap split">
+ <form class="panel rv" id="cf" novalidate><span class="tagline">// Compose transmission</span>
+  <div class="field"><label for="cn">Callsign</label><input id="cn" placeholder="your name" autocomplete="name"></div>
+  <div class="field"><label for="cm">Message</label><textarea id="cm" rows="5" placeholder="what are we building?"></textarea></div>
+  <button class="btn solid" type="submit">Transmit ▸</button><p id="cs" style="margin-top:14px;font:14px var(--f-m);min-height:3em"></p></form>
+ <div style="display:grid;gap:14px">
+  <a class="panel hov chan rv" id="cDisc" href="#"><span class="ic">D</span><span><b>Discord</b><small class="mono" style="color:var(--mut)">Fastest channel</small></span></a>
+  <a class="panel hov chan rv" id="cGit" href="#"><span class="ic">G</span><span><b>GitHub</b><small class="mono" style="color:var(--mut)">Source and experiments</small></span></a>
+  <a class="panel hov chan rv" href="https://discord.com/oauth2/authorize?client_id=1557282550869663756" target="_blank" rel="noopener"><span class="ic">Z</span><span><b>Add Zenvyx</b><small class="mono" style="color:var(--mut)">Invite the bot</small></span></a></div></div></section>
+
+</main>
+<script src="assets/js/site.js"></script>
+<script>
+cDisc.href=UX.CONFIG.discord;cGit.href=UX.CONFIG.github;
+cf.onsubmit=async e=>{e.preventDefault();const n=cn.value.trim()||'anonymous',m=cm.value.trim();if(!m){cs.textContent='! Message body is empty, sir.';return}
+ cs.textContent='';const L=['Encrypting…','Routing through secure relay…','Packet ready.'];for(const l of L){await UX.typeInto(cs,l,14);UX.Snd.beep();await UX.sleep(380)}
+ const txt='From '+n+': '+m;try{await navigator.clipboard.writeText(txt);cs.textContent='✔ Transmission staged and copied to your clipboard. Paste it to Umbryx on Discord.'}catch(err){cs.textContent='✔ Transmission staged. Copy your message and send it on Discord.'}UX.Snd.chime()};
+</script>
+</body>
+</html>

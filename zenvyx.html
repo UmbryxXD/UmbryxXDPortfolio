@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zenvyx // The Discord Bot</title>
+<meta name="description" content="Zenvyx is an all-in-one Discord bot: moderation, music, fun, server management and more with 600+ commands.">
+<meta name="theme-color" content="#02070b">
+<meta property="og:title" content="Zenvyx // The Discord Bot"><meta property="og:description" content="Zenvyx is an all-in-one Discord bot: moderation, music, fun, server management and more with 600+ commands."><meta property="og:image" content="assets/img/zenvyx-logo.png">
+<link rel="icon" id="fav" href="assets/img/favicon-cyan.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script>/* set theme + intro state before first paint */
+(function(){try{if(localStorage.getItem('ux-mode')==='red')document.documentElement.setAttribute('data-mode','red')}catch(e){}
+try{if(!sessionStorage.getItem('ux-booted')&&!/[?&]noboot/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('booting')}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="zenvyx">
+<main id="main">
+
+<section class="pagehead"><div class="wrap split">
+ <div><div class="crumb"><b>UMBRYX</b> // SYS-03 / ZENVYX</div><h1 class="rv">Zenvyx<br><span class="hl">Online.</span></h1>
+ <p class="lead rv">The all-in-one Discord bot. 600+ commands in modular cogs covering the serious and the fun parts of running a server.</p>
+ <div class="cta rv" style="margin-top:26px"><a class="btn solid" href="https://discord.com/oauth2/authorize?client_id=1557282550869663756" target="_blank" rel="noopener">Add Zenvyx to Discord ↗</a><a class="btn" href="#modules">Browse modules</a></div></div>
+ <div class="vis"><div class="reactor" style="width:min(380px,80vw)"><svg class="rg a" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="none" stroke="var(--c)" stroke-width="7" stroke-dasharray="44 9"/><circle cx="100" cy="100" r="88" fill="none" stroke="var(--c)" stroke-width="1.5" stroke-dasharray="1.5 4.5"/></svg><svg class="rg b" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="none" stroke="var(--c)" stroke-width="3" stroke-dasharray="80 25 30 45"/></svg><div class="core"><img src="assets/img/zenvyx-logo.gif" alt="Zenvyx logo" width="480" height="480"></div></div></div>
+</div></section>
+<section class="sec"><div class="wrap"><div class="g4">
+ <div class="panel rv"><div class="stat"><b data-count="600" data-suffix="+">0</b><span>Commands</span></div></div>
+ <div class="panel rv"><div class="stat"><b data-count="6">0</b><span>Core modules</span></div></div>
+ <div class="panel rv"><div class="stat"><b>Cogs</b><span>Modular design</span></div></div>
+ <div class="panel rv"><div class="stat"><b>Python</b><span>discord.py</span></div></div></div></div></section>
+<section class="sec" id="modules"><div class="wrap"><div class="sh rv"><div><div class="kick">// Command modules</div><h2>Pick a module.</h2></div><p>Sample usage below. [p] stands for the bot prefix; commands shown are illustrative.</p></div>
+ <div class="cmdgrid rv"><div class="tabs" id="mtabs"></div>
+  <div class="panel"><span class="tagline" id="mtag"></span><h3 id="mname" style="font-size:24px"></h3><ul class="list" id="mfeat" style="margin:14px 0 20px"></ul><div class="term"><div class="th"><i></i><i></i><i></i>&nbsp; sample session</div><div class="tb" id="mterm" style="min-height:130px"></div></div></div></div></div></section>
+<section class="sec"><div class="wrap split"><div><div class="sh rv"><div><div class="kick">// FAQ</div><h2>Quick answers.</h2></div></div>
+ <details class="faq rv"><summary>How do I add Zenvyx?</summary><p>Hit the "Add Zenvyx to Discord" button, pick your server, and approve the permissions. You need the Manage Server permission there.</p></details>
+ <details class="faq rv"><summary>Where do I start?</summary><p>Run the help command with the bot prefix. Commands are grouped by module, so you can explore one cog at a time.</p></details>
+ <details class="faq rv"><summary>Is the AI part included?</summary><p>Zenvyx AI is a separate private build for now. The public bot focuses on moderation, music, fun and management.</p></details>
+ <details class="faq rv"><summary>Can I request a feature?</summary><p>Always. Use the Secure Comms page and tell Umbryx what you need.</p></details></div>
+ <div class="panel rv"><span class="tagline">// Next step</span><h3>Ready to deploy?</h3><p style="margin-bottom:20px">Launch Zenvyx in your server in under a minute.</p><a class="btn solid" href="https://discord.com/oauth2/authorize?client_id=1557282550869663756" target="_blank" rel="noopener">Add to Discord ↗</a></div></div></section>
+
+</main>
+<script src="assets/js/site.js"></script>
+<script>
+const M=[["Moderation", "Keep the server clean", ["ban / kick / mute / timeout", "warn + case history", "purge + slowmode + lockdown", "anti-spam and logs"], ["$ [p]ban @user spamming links", "✔ @user was banned. Case #128 logged.", "$ [p]purge 25", "✔ Deleted 25 messages."]], ["Music", "Voice channel DJ", ["play / queue / skip / loop", "volume + filters", "lyrics and now playing", "saved playlists"], ["$ [p]play never gonna give you up", "♪ Queued: 1 track · position #1", "$ [p]loop queue", "✔ Looping the whole queue."]], ["Fun", "Games and memes", ["mini-games and 8ball", "image and meme commands", "economy-style fun", "random generators"], ["$ [p]8ball will I ship today?", "🎱 Signs point to yes.", "$ [p]meme", "✔ Fresh meme delivered."]], ["Server management", "Run it like a pro", ["roles + autoroles", "welcome and goodbye", "custom commands", "server and user info"], ["$ [p]serverinfo", "→ Members, channels, roles, boosts", "$ [p]autorole add @Member", "✔ New members get @Member."]], ["Tickets", "Support that scales", ["ticket panels with buttons", "claim / close / transcript", "per-category staff roles", "logs"], ["$ [p]ticket setup", "✔ Panel posted. Users click to open a ticket.", "→ Buttons: Claim · Close · Transcript"]], ["Staff tools", "Upgrade in progress", ["staff roles and ranks", "strikes and LOA (planned)", "clean, overlap-free commands", "audit trail"], ["$ [p]staff list", "→ Roster by rank", "$ [p]strike @user late to shift", "⚙ Part of the staff upgrade (in development)"]]];const tabs=document.getElementById('mtabs');let cur=-1,tk=0;
+tabs.innerHTML=M.map((m,i)=>`<button class="tab" data-i="${i}">${m[0]}</button>`).join('');
+async function show(i){if(i===cur)return;cur=i;const my=++tk;UX.$$('.tab',tabs).forEach((b,j)=>b.classList.toggle('on',j===i));const m=M[i];
+ document.getElementById('mname').textContent=m[0];document.getElementById('mtag').textContent='// '+m[1];
+ document.getElementById('mfeat').innerHTML=m[2].map(f=>'<li>'+f+'</li>').join('');const t=document.getElementById('mterm');t.innerHTML='';
+ for(const l of m[3]){if(my!==tk)return;const d=document.createElement('div');d.className=l[0]==='$'?'p':l[0]==='✔'?'o':l[0]==='⚙'?'w':'m';t.append(d);await UX.typeInto(d,l,16);await UX.sleep(260)}}
+tabs.onclick=e=>{const b=e.target.closest('.tab');if(b){UX.Snd.click();show(+b.dataset.i)}};show(0);
+</script>
+</body>
+</html>
