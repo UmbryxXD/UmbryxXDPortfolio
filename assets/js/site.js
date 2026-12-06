@@ -14,6 +14,12 @@ const CONFIG = {
   invite: 'https://discord.com/oauth2/authorize?client_id=1557282550869663756',
   discord: '#',   // <- put your Discord profile / server invite here
   github: '#',    // <- put your GitHub profile here
+  // Optional: wallets shown on the Pricing page with a copy button. Example:
+  // crypto: [{ coin: 'USDT', network: 'TRC20', address: 'T...' }],
+  crypto: [],
+  // Optional: Discord webhook URL. When set, the contact form posts straight into that channel.
+  // Use a PRIVATE channel made just for this. The URL is visible in the page source.
+  webhook: '',
 };
 const PAGES = [
   { f: 'index.html',      id: 'home',       n: '00', t: 'Command Center', s: 'Home base. Start here.',                a: ['home','start','main'] },
@@ -28,9 +34,11 @@ const PAGES = [
   { f: 'industries.html', id: 'industries', n: '09', t: 'Umbryx Industries', s: 'The (very fictional) company.',       a: ['industries','company','corp','corporate'] },
   { f: 'status.html',     id: 'status',     n: '10', t: 'Diagnostics',    s: 'Live-looking system telemetry.',         a: ['status','diagnostics','stats','telemetry'] },
   { f: 'protocols.html',  id: 'protocols',  n: '11', t: 'Protocols',      s: 'Shortcuts, settings, easter eggs.',      a: ['protocols','settings','shortcuts','help'] },
-  { f: 'contact.html',    id: 'contact',    n: '12', t: 'Secure Comms',   s: 'Open a channel to Umbryx.',              a: ['contact','comms','message','hire'] },
+  { f: 'holo.html',       id: 'holo',       n: '12', t: 'Holo Projector', s: 'Inspect the products as holograms.',     a: ['holo','hologram','projector','3d'] },
+  { f: 'services.html',   id: 'services',   n: '13', t: 'Services & Pricing', s: 'Hire me: bots, servers, websites.',  a: ['services','pricing','price','pay','payment','buy','order','shop','hire'] },
+  { f: 'contact.html',    id: 'contact',    n: '14', t: 'Secure Comms',   s: 'Open a channel to Umbryx.',              a: ['contact','comms','message'] },
 ];
-const NAV = ['about', 'projects', 'zenvyx', 'jarvis', 'contact'];
+const NAV = ['about', 'projects', 'zenvyx', 'services', 'contact'];
 /* --------------------------------- */
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -113,7 +121,7 @@ function buildChrome() {
   const cv = mk('canvas'); cv.id = 'bg'; document.body.prepend(cv);
   document.body.prepend(Object.assign(mk('div'), { id: 'glow' }));
 
-  const links = NAV.map(id => { const p = PAGES.find(x => x.id === id); return `<a href="${p.f}" class="${p.id === pageId ? 'on' : ''}">${p.id === 'contact' ? 'Comms' : p.t}</a>`; }).join('');
+  const links = NAV.map(id => { const p = PAGES.find(x => x.id === id); return `<a href="${p.f}" class="${p.id === pageId ? 'on' : ''}">${p.id === 'contact' ? 'Comms' : p.id === 'services' ? 'Pricing' : p.t}</a>`; }).join('');
   const nav = mk('header', 'nav', `<div class="wrap nav-in">
     <a class="brand" href="index.html" aria-label="Umbryx home"><img class="brand-logo" src="${logoSm}" alt="" width="40" height="40"><span class="brand-t"><b>UMBRYX</b><small>// J.A.R.V.I.S. ONLINE</small></span></a>
     <nav class="nl" aria-label="Main">${links}</nav>
@@ -240,6 +248,7 @@ function startFx() {
     $$('[data-count]', t).forEach(countUp); if (t.matches('[data-count]')) countUp(t); }), { threshold: .12 });
   $$('.rv,[data-w],.ring[data-p],[data-count]').forEach((e, i) => { if (e.classList.contains('rv') && e.dataset.d == null && e.parentElement) { const sib = [...e.parentElement.children].filter(s => s.classList.contains('rv')); e.style.setProperty('--d', Math.min(sib.indexOf(e), 6) * 90 + 'ms'); } io.observe(e); });
   UX.observe = el => io.observe(el);
+  $$('.holo[data-holo]').forEach(h => holoMount(h, h.dataset.holo));
   $$('.panel').forEach(p => { if (!p.querySelector(':scope>.spot')) p.prepend(mk('i', 'spot')); p.addEventListener('pointermove', e => { const r = p.getBoundingClientRect(); p.style.setProperty('--mx', e.clientX - r.left + 'px'); p.style.setProperty('--my', e.clientY - r.top + 'px'); }); });
 }
 function countUp(el) { if (el.dataset.done) return; el.dataset.done = 1; const to = +el.dataset.count, suf = el.dataset.suffix || '', dec = +(el.dataset.dec || 0); if (reduce) { el.textContent = to.toFixed(dec) + suf; return; }
@@ -249,6 +258,29 @@ function scramble(el, final, ms = 900) { if (reduce) { el.textContent = final; r
 function typer(el, list, o = {}) { let i = 0, n = 0, del = false; (function tick() { const w = list[i]; n += del ? -1 : 1; el.textContent = w.slice(0, n); let d = del ? 28 : 65;
   if (!del && n === w.length) { del = true; d = o.hold || 1500; } else if (del && n === 0) { del = false; i = (i + 1) % list.length; d = 300; } setTimeout(tick, reduce ? 1e9 : d); })(); }
 async function typeInto(el, text, sp = 22, beep = false) { if (reduce) { el.textContent = text; return; } el.textContent = ''; for (let i = 0; i < text.length; i++) { el.textContent += text[i]; if (beep && i % 3 === 0 && text[i] !== ' ') Snd.beep(); await sleep(sp); } }
+
+
+/* ================= HOLOGRAM ================= */
+function holoObj(type) {
+  if (type === 'none') return '';
+  const img = `<img src="assets/img/zenvyx-logo.gif" alt="" draggable="false">`;
+  if (type === 'ai') { let h = ''; for (let i = 0; i < 6; i++) h += `<i class="mer" style="--i:${i}"></i>`;
+    [-60, -30, 0, 30, 60].forEach(a => { const k = Math.cos(a * Math.PI / 180), y = Math.sin(a * Math.PI / 180); h += `<i class="lat" style="--k:${k.toFixed(3)};--y:${(y * -50).toFixed(1)}%"></i>`; });
+    for (let i = 0; i < 16; i++) { const t = Math.acos(1 - 2 * (i + .5) / 16), ph = Math.PI * (1 + Math.sqrt(5)) * i, x = Math.sin(t) * Math.cos(ph) * .5, y = Math.cos(t) * .5, z = Math.sin(t) * Math.sin(ph) * .5;
+      h += `<i class="nd" style="transform:translate3d(calc(var(--hs)*${x.toFixed(3)}),calc(var(--hs)*${y.toFixed(3)}),calc(var(--hs)*${z.toFixed(3)}));animation-delay:${(i * .23).toFixed(2)}s"></i>`; }
+    return `<div class="spin">${h}<i class="hcore"></i></div>`; }
+  if (type === 'cube') { const f = c => [0, 1, 2, 3, 4, 5].map(i => `<i class="f ${c}" style="--n:${i}"></i>`).join('');
+    return `<div class="spin"><div class="cube">${f('')}</div><div class="cube sm">${f('')}</div><i class="hcore"></i></div>`; }
+  return `<div class="spin sway"><div class="r3d"></div><div class="r3d b"></div><div class="lgl" style="--z:-22px;opacity:.28">${img}</div><div class="lgl" style="--z:0px">${img}</div><div class="lgl" style="--z:22px;opacity:.32">${img}</div></div>`;
+}
+function holoMount(el, type) {
+  if (!el.dataset.ready) { el.dataset.ready = 1;
+    el.innerHTML = `<div class="beam"></div><div class="base"><i></i><i></i><i></i></div><div class="obj"></div><div class="pts">${Array.from({ length: 14 }, () => `<i style="left:${rnd(22, 78) | 0}%;animation-delay:${rnd(0, 5).toFixed(1)}s;animation-duration:${rnd(3, 6).toFixed(1)}s"></i>`).join('')}</div>`;
+    el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.setProperty('--ry', ((e.clientX - r.left) / r.width * 2 - 1) * 28 + 'deg'); el.style.setProperty('--rx', ((e.clientY - r.top) / r.height * 2 - 1) * -12 + 'deg'); });
+    el.addEventListener('pointerleave', () => { el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg'); });
+    el.addEventListener('click', () => { el.classList.remove('glitch'); void el.offsetWidth; el.classList.add('glitch'); Snd.beep(); }); }
+  const o = $('.obj', el); o.classList.remove('boot'); void o.offsetWidth; o.innerHTML = holoObj(type); o.classList.add('boot'); el.dataset.holo = type;
+}
 
 /* ================= JARVIS DOCK ================= */
 function buildDock() {
@@ -276,7 +308,7 @@ function buildDock() {
   function nav(f, label) { say(`Opening ${label}, sir.`); setTimeout(() => UX.go(f), 900); }
   async function run(raw) {
     user(raw); const t = raw.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); Snd.click();
-    if (/^(help|\?|commands)$/.test(t)) return say('Protocols available, sir:\n• go <page>  (about, projects, zenvyx, jarvis, skills, lab, marks, log, industries, status, protocols, contact)\n• suit up / stand down\n• mode red / mode cyan\n• sound on|off · voice on|off\n• time · status · joke · invite\n• house party · boot · clear');
+    if (/^(help|\?|commands)$/.test(t)) return say('Protocols available, sir:\n• go <page>  (about, projects, zenvyx, jarvis, skills, lab, marks, log, industries, status, protocols, holo, services, contact)\n• suit up / stand down\n• mode red / mode cyan\n• sound on|off · voice on|off\n• time · status · joke · invite\n• house party · boot · clear');
     if (/^(hi|hello|hey|yo|sup|good (morning|evening|afternoon))/.test(t)) return say(`${greet}, sir. How may I be of service?`);
     if (/(suit up|combat|red mode|mode red|red)$/.test(t) || t === 'suit up') { setMode('red'); return say('Engaging combat protocol. Do try not to destroy the website, sir.'); }
     if (/(stand down|cyan|mode cyan|jarvis mode|mode jarvis|calm)/.test(t)) { setMode('cyan'); return say('Standing down. Jarvis interface restored.'); }
@@ -295,6 +327,7 @@ function buildDock() {
     if (/invite|add (the )?bot|add zenvyx/.test(t)) { say('Opening the Zenvyx invite in a new tab, sir.'); return setTimeout(() => window.open(CONFIG.invite, '_blank', 'noopener'), 700); }
     if (/who are you|what are you/.test(t)) return say("I am J.A.R.V.I.S., the interface of this site. Umbryx built me to guide visitors, mostly by showing off.");
     if (/who is umbryx|about umbryx|about/.test(t) && !/^go /.test(t)) { say('Umbryx: chill, a little introverted, happiest when grinding and leveling up. Builds Discord bots and AI assistants, learning Python, APIs and backend. Say "go about" for the full dossier.'); return; }
+    if (/pric|service|hire|buy|order|payment|cost|how much/.test(t) && !/^go /.test(t)) return say('Services, sir:\n• Discord server setup: ₹100 basic, ₹1000 full\n• Bots: ₹100 basic, ₹1000 AI-integrated with lifetime support\n• Websites and anything else: custom quote\nSay "go services" for the full menu.');
     if (/project|build|armory/.test(t) && !/^go /.test(t)) return say('Three builds on record, sir:\n• Zenvyx — public all-in-one Discord bot\n• Zenvyx AI — private voice chatbot\n• Jarvis — private PC assistant\nSay "go projects" for details.');
     if (/zenvyx/.test(t) && !/^go /.test(t)) return say('Zenvyx: an all-in-one Discord bot with 600+ commands across moderation, music, fun and server management. Say "invite" to add it, or "go zenvyx".');
     const g = t.replace(/^(go to|go|open|show me|take me to|goto|visit)\s+/, ''); const hit = PAGES.find(p => p.a.includes(g) || p.id === g || p.t.toLowerCase() === g);
@@ -384,7 +417,7 @@ function finishBoot(el) {
   S.set('ux-booted', '1'); root.classList.remove('booting'); el.classList.add('out'); readyRes();
   setTimeout(() => el.remove(), 1000);
 }
-const UX = window.UX = { PAGES, CONFIG, Snd, Jv, ready, setMode, toggleMode, party, countUp, scramble, typer, typeInto, sleep, rnd, pick, mk, $, $$, store: L, reduce,
+const UX = window.UX = { holoMount, PAGES, CONFIG, Snd, Jv, ready, setMode, toggleMode, party, countUp, scramble, typer, typeInto, sleep, rnd, pick, mk, $, $$, store: L, reduce,
   get mode() { return mode; },
   replayBoot() { S.set('ux-booted', ''); location.reload(); },
   onMode(fn) { document.addEventListener('ux:mode', () => fn(mode)); } };

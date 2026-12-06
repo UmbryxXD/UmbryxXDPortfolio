@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Services & Pricing // Hire Umbryx</title>
+<meta name="description" content="Hire Umbryx: Discord server setup from Rs 100, custom bots from Rs 100, AI bots with lifetime support, websites and more.">
+<meta name="theme-color" content="#02070b">
+<meta property="og:title" content="Services & Pricing // Hire Umbryx"><meta property="og:description" content="Hire Umbryx: Discord server setup from Rs 100, custom bots from Rs 100, AI bots with lifetime support, websites and more."><meta property="og:image" content="assets/img/zenvyx-logo.png">
+<link rel="icon" id="fav" href="assets/img/favicon-cyan.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script>/* set theme + intro state before first paint */
+(function(){try{if(localStorage.getItem('ux-mode')==='red')document.documentElement.setAttribute('data-mode','red')}catch(e){}
+try{if(!sessionStorage.getItem('ux-booted')&&!/[?&]noboot/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('booting')}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="services">
+<main id="main">
+<section class="pagehead"><div class="wrap">
+<div class="crumb"><b>UMBRYX</b> // SYS-13 / SERVICES</div>
+<h1 class="rv">Services &amp; <span class="hl">pricing</span></h1><p class="lead rv">Need a Discord server set up, a bot built or a website? Pick a plan, build your order and send it over. Prices are listed in Indian rupees and paid in crypto.</p></div></section>
+<section class="sec"><div class="wrap">
+ <div class="tabs rv" id="ptabs"><button class="tab on" data-c="server">Discord servers</button><button class="tab" data-c="bot">Bots</button><button class="tab" data-c="more">Websites &amp; more</button></div>
+ <div class="g3" id="plans"></div></div></section>
+<section class="sec"><div class="wrap split">
+ <div class="panel rv"><span class="tagline">// Order builder</span><h3>Your order</h3><p id="cempty">Choose a plan above to add it here.</p>
+  <div class="cart" id="cart"></div><div class="total" id="total" hidden><span class="mono" style="color:var(--mut)">FIXED-PRICE TOTAL</span><b id="tsum">₹0</b></div>
+  <p id="tquote" class="mono" style="font-size:13px;margin:10px 0 0" hidden>+ custom-quote items, priced after we talk.</p>
+  <div class="cta" style="margin-top:18px"><button class="btn solid" id="send" disabled>Send order ▸</button><button class="btn ghost sm" id="clr">Clear</button></div></div>
+ <div class="panel rv"><span class="tagline">// Payment</span><h3>How paying works</h3>
+  <ul class="list"><li>Payment is <b class="hl">crypto only</b></li><li>Pay once we agree on what you need</li><li>Wallet and network details are confirmed in DM before you send anything</li><li>The price you see is the price for that plan</li></ul>
+  <div id="wal" class="term" style="margin-top:16px" hidden><div class="th"><i></i><i></i><i></i>&nbsp; accepted crypto</div><div class="tb" id="walb" style="min-height:0;display:grid;gap:10px"></div></div></div>
+</div></section>
+<section class="sec"><div class="wrap"><div class="sh rv"><div><div class="kick">// Process</div><h2>From idea to delivery.</h2></div></div>
+ <div class="steps"><div class="panel rv"><div class="st">01</div><h3>Pick a plan</h3><p>Choose a tier or ask for a custom quote.</p></div><div class="panel rv"><div class="st">02</div><h3>Send the order</h3><p>It lands in the Secure Comms form with your selection.</p></div><div class="panel rv"><div class="st">03</div><h3>Pay and brief</h3><p>Pay in crypto and tell me exactly what you want.</p></div><div class="panel rv"><div class="st">04</div><h3>Delivery</h3><p>You get your build, plus support if your plan includes it.</p></div></div></div></section>
+<section class="sec"><div class="wrap split"><div><div class="sh rv"><div><div class="kick">// FAQ</div><h2>Quick answers.</h2></div></div>
+ <details class="faq rv"><summary>What does lifetime support cover?</summary><p>The AI-integrated bot plan includes lifetime support: help with fixes and questions about what I built for you.</p></details>
+ <details class="faq rv"><summary>Can I upgrade later?</summary><p>Yes. Start with a basic plan and ask for the bigger one when you are ready.</p></details>
+ <details class="faq rv"><summary>Is my price fixed?</summary><p>Server setup and bot plans are fixed. Websites and anything custom get a quote after we talk.</p></details>
+ <details class="faq rv"><summary>Can I see your work first?</summary><p>Zenvyx is a live public bot with 600+ commands. Add it to a server and try it.</p></details></div>
+ <div class="panel rv"><span class="tagline">// Not sure what you need?</span><h3>Just ask.</h3><p style="margin-bottom:20px">Describe your idea and I will point you to the right plan.</p><a class="btn solid" href="contact.html">Open Secure Comms</a></div></div></section>
+
+</main>
+<script src="assets/js/site.js"></script>
+<script>
+const P=[
+ {id:'srv-basic',c:'server',n:'Server Starter',p:100,tag:'Quick setup',f:['Categories and channels','Basic roles','Rules and welcome channel','Basic permissions']},
+ {id:'srv-full',c:'server',n:'Server Full Setup',p:1000,tag:'Best value',hot:1,f:['Full channel and category design','Role hierarchy and permissions','Tickets, moderation and logging','Welcome, autoroles and verification','Bots configured for you']},
+ {id:'bot-basic',c:'bot',n:'Basic Bot',p:100,tag:'Starter bot',f:['Your bot name and prefix','Core commands','Clean, cog-based code','Setup help']},
+ {id:'bot-ai',c:'bot',n:'AI-Integrated Bot',p:1000,tag:'Lifetime support',hot:1,f:['Everything in Basic Bot','AI chat integration','Advanced features on request','Lifetime support']},
+ {id:'web',c:'more',n:'Website',p:null,tag:'Custom quote',f:['Portfolio, landing or community site','Themed to your brand','Responsive and fast']},
+ {id:'other',c:'more',n:'Anything else',p:null,tag:'Custom quote',f:['Automation and scripts','Custom features for your bot','Tell me your idea']}];
+const cart=new Set(),rs=n=>'₹'+n.toLocaleString('en-IN'),$id=i=>document.getElementById(i);let cat='server';
+function render(){$id('plans').innerHTML=P.filter(p=>p.c===cat).map(p=>`<article class="panel plan hov in ${p.hot?'hot':''} ${cart.has(p.id)?'sel':''}"><span class="chip badge ${p.hot?'live':''}">${p.tag}</span><h3 style="margin-top:6px;padding-right:130px">${p.n}</h3>
+ <div class="price">${p.p==null?'<span style="font-size:.42em;letter-spacing:.08em;text-transform:uppercase;font-family:var(--f-d)">Custom quote</span>':'<span>₹</span>'+p.p.toLocaleString('en-IN')+'<small>one-time</small>'}</div>
+ <ul class="list">${p.f.map(x=>'<li>'+x+'</li>').join('')}</ul><button class="btn ${cart.has(p.id)?'solid':''}" data-id="${p.id}">${cart.has(p.id)?'✔ Added':'Add to order'}</button></article>`).join('')}
+function upd(){const items=P.filter(p=>cart.has(p.id)),fix=items.filter(p=>p.p!=null),q=items.filter(p=>p.p==null);
+ $id('cempty').hidden=items.length>0;$id('cart').innerHTML=items.map(p=>`<div class="ci"><span>${p.n}</span><b>${p.p==null?'quote':rs(p.p)}</b></div>`).join('');
+ $id('total').hidden=!fix.length;$id('tsum').textContent=rs(fix.reduce((a,p)=>a+p.p,0));$id('tquote').hidden=!q.length;$id('send').disabled=!items.length;render()}
+$id('plans').onclick=e=>{const b=e.target.closest('button[data-id]');if(!b)return;UX.Snd.click();const id=b.dataset.id;cart.has(id)?cart.delete(id):cart.add(id);upd()};
+$id('ptabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;UX.Snd.click();cat=b.dataset.c;UX.$$('#ptabs .tab').forEach(t=>t.classList.toggle('on',t===b));render()};
+$id('clr').onclick=()=>{cart.clear();upd()};
+$id('send').onclick=()=>{const items=P.filter(p=>cart.has(p.id)),fix=items.filter(p=>p.p!=null);
+ const msg='Hi Umbryx! I would like to order:\n'+items.map(p=>'- '+p.n+(p.p==null?' (quote)':' ('+rs(p.p)+')')).join('\n')+(fix.length?'\nFixed-price total: '+rs(fix.reduce((a,p)=>a+p.p,0)):'');
+ UX.go('contact.html?msg='+encodeURIComponent(msg))};
+if((UX.CONFIG.crypto||[]).length){$id('wal').hidden=false;$id('walb').innerHTML=UX.CONFIG.crypto.map((w,i)=>`<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><span><b class="hl">${w.coin}</b> <span class="m">${w.network||''}</span><br><span style="word-break:break-all;font-size:13px">${w.address}</span></span><button class="btn sm" data-i="${i}" type="button">Copy</button></div>`).join('');
+ $id('walb').onclick=e=>{const b=e.target.closest('button[data-i]');if(b&&navigator.clipboard){navigator.clipboard.writeText(UX.CONFIG.crypto[+b.dataset.i].address);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}}}
+render();
+</script>
+</body>
+</html>

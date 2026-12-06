@@ -468,3 +468,78 @@ kbd{display:inline-block;min-width:32px;padding:4px 9px;border:1px solid var(--c
 .lost{min-height:calc(100vh - 66px);display:grid;place-items:center;text-align:center;padding:40px 0}
 .lost .n4{font:900 clamp(90px,22vw,240px)/1 var(--f-d);color:transparent;-webkit-text-stroke:2px var(--c);filter:drop-shadow(0 0 24px var(--cg));animation:glitch 3s infinite}
 @keyframes glitch{0%,92%,100%{transform:none}94%{transform:translate(-6px,2px) skewX(6deg)}96%{transform:translate(6px,-2px)}98%{transform:translate(-3px,0)}}
+
+/* ======================= HOLOGRAM ======================= */
+.holo{--hs:min(280px,56vw);--ry:0deg;--rx:0deg;position:relative;width:min(470px,92vw);aspect-ratio:1/1.12;margin:auto;perspective:1000px;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.holo.mini{--hs:min(190px,48vw);width:min(330px,88vw)}
+.holo .base{position:absolute;left:7%;right:7%;bottom:3%;height:15%}
+.holo .base i{position:absolute;left:50%;top:50%;border:2px solid var(--c);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 22px var(--cg),inset 0 0 22px var(--cd)}
+.holo .base i:nth-child(1){width:100%;height:100%}
+.holo .base i:nth-child(2){width:72%;height:72%;opacity:.7;border-style:dashed;animation:spin 20s linear infinite}
+.holo .base i:nth-child(3){width:42%;height:42%;opacity:.9;background:radial-gradient(var(--cg),transparent 70%)}
+.holo .beam{position:absolute;left:50%;bottom:10%;width:66%;height:80%;transform:translateX(-50%);clip-path:polygon(24% 100%,76% 100%,100% 0,0 0);background:linear-gradient(to top,color-mix(in srgb,var(--c) 40%,transparent),color-mix(in srgb,var(--c) 6%,transparent) 80%,transparent);animation:beam 3.2s ease-in-out infinite}
+@keyframes beam{50%{opacity:.65}}
+.holo .obj{position:absolute;left:50%;top:10%;width:var(--hs);height:var(--hs);margin-left:calc(var(--hs)/-2);transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s ease-out;animation:hflick 6s infinite}
+.holo .obj.boot{animation:hboot 1.2s ease-out,hflick 6s 1.2s infinite}
+@keyframes hboot{0%{opacity:0;transform:scaleY(.02) scaleX(1.3)}30%{opacity:1;transform:scaleY(.05) scaleX(1.2)}60%{opacity:.6;transform:scaleY(1.1)}100%{opacity:1}}
+@keyframes hflick{0%,100%{opacity:1}91%{opacity:1}92%{opacity:.55}93%{opacity:1}95%{opacity:.7}96%{opacity:1}}
+.holo.glitch .obj{animation:hglitch .5s steps(2) 1}
+@keyframes hglitch{0%{transform:translateX(-10px) skewX(8deg);filter:hue-rotate(60deg)}50%{transform:translateX(12px) skewX(-8deg);opacity:.5}100%{transform:none}}
+.holo:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,color-mix(in srgb,var(--c) 14%,transparent) 3px 4px);mask:linear-gradient(transparent 4%,#000 20%,#000 70%,transparent 88%);-webkit-mask:linear-gradient(transparent 4%,#000 20%,#000 70%,transparent 88%);opacity:.55}
+.holo .spin{position:absolute;inset:0;transform-style:preserve-3d;animation:hspin 18s linear infinite}
+.holo .spin.sway{animation:hsway 7s ease-in-out infinite alternate}
+@keyframes hspin{to{transform:rotateY(360deg)}}
+@keyframes hsway{from{transform:rotateY(-32deg)}to{transform:rotateY(32deg)}}
+.holo .lgl{position:absolute;inset:6%;border-radius:50%;overflow:hidden;transform:translateZ(var(--z));box-shadow:0 0 50px var(--cg)}
+.holo .lgl img{width:100%;height:100%;object-fit:cover;filter:var(--logo-filter) contrast(1.15) brightness(1.2) saturate(1.2)}
+.holo .r3d{position:absolute;inset:-4%;border:2px dashed var(--c);border-radius:50%;transform:rotateX(74deg);filter:drop-shadow(0 0 6px var(--c))}
+.holo .r3d.b{inset:-14%;border-style:solid;opacity:.45;transform:rotateY(74deg)}
+.holo .mer{position:absolute;inset:4%;border:1px solid var(--c);border-radius:50%;box-shadow:0 0 10px var(--cd);transform:rotateY(calc(var(--i)*30deg))}
+.holo .lat{position:absolute;left:calc(50% - var(--k)*46%);top:calc(50% + var(--y) * .92 - var(--k)*46%);width:calc(var(--k)*92%);height:calc(var(--k)*92%);border:1px solid var(--c);opacity:.7;border-radius:50%;transform:rotateX(90deg)}
+.holo .nd{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:var(--w);box-shadow:0 0 12px var(--c),0 0 24px var(--c);animation:blink 2.4s infinite}
+.holo .hcore{position:absolute;left:50%;top:50%;width:18%;aspect-ratio:1;margin:-9% 0 0 -9%;border-radius:50%;background:radial-gradient(var(--w),var(--c) 40%,transparent 70%);filter:blur(1px);animation:corepulse 2s infinite;transform:translateZ(0)}
+.holo .cube{position:absolute;inset:0;transform-style:preserve-3d}
+.holo .cube .f{position:absolute;left:20%;top:20%;width:60%;height:60%;border:1px solid var(--c);background:color-mix(in srgb,var(--c) 6%,transparent);box-shadow:inset 0 0 24px var(--cd),0 0 12px var(--cd)}
+.holo .cube .f:nth-child(1){transform:translateZ(calc(var(--hs)*.3))}.holo .cube .f:nth-child(2){transform:rotateY(90deg) translateZ(calc(var(--hs)*.3))}
+.holo .cube .f:nth-child(3){transform:rotateY(180deg) translateZ(calc(var(--hs)*.3))}.holo .cube .f:nth-child(4){transform:rotateY(270deg) translateZ(calc(var(--hs)*.3))}
+.holo .cube .f:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--hs)*.3))}.holo .cube .f:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--hs)*.3))}
+.holo .cube.sm{animation:hspin 7s linear infinite reverse}
+.holo .cube.sm .f{left:35%;top:35%;width:30%;height:30%;background:color-mix(in srgb,var(--c) 14%,transparent)}
+.holo .cube.sm .f:nth-child(1){transform:translateZ(calc(var(--hs)*.15))}.holo .cube.sm .f:nth-child(2){transform:rotateY(90deg) translateZ(calc(var(--hs)*.15))}
+.holo .cube.sm .f:nth-child(3){transform:rotateY(180deg) translateZ(calc(var(--hs)*.15))}.holo .cube.sm .f:nth-child(4){transform:rotateY(270deg) translateZ(calc(var(--hs)*.15))}
+.holo .cube.sm .f:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--hs)*.15))}.holo .cube.sm .f:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--hs)*.15))}
+.holo .pts{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.holo .pts i{position:absolute;bottom:12%;width:3px;height:3px;background:var(--c);box-shadow:0 0 8px var(--c);opacity:0;animation:rise 4s linear infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-330px);opacity:0}}
+.hcall{position:absolute;font:11px var(--f-m);letter-spacing:.14em;color:var(--c);padding:5px 10px;border:1px solid var(--cd);background:#000a;white-space:nowrap;pointer-events:none}
+.hcall:before{content:"";position:absolute;top:50%;width:34px;height:1px;background:var(--c)}
+.hcall.l{left:-4%}.hcall.l:before{left:100%}.hcall.r{right:-4%}.hcall.r:before{right:100%}
+@media(max-width:700px){.hcall{display:none}}
+.holopick{display:grid;gap:10px}
+.holopick button{display:flex;gap:14px;align-items:center;text-align:left;padding:14px 16px;border:1px solid var(--cd);transition:.2s}
+.holopick button i{font:12px var(--f-m);font-style:normal;color:var(--c)}
+.holopick button b{display:block;font:700 13px var(--f-d);letter-spacing:.14em;text-transform:uppercase}
+.holopick button small{color:var(--mut);font-size:15px}
+.holopick button:hover,.holopick button.on{border-color:var(--c);background:var(--cdd);box-shadow:0 0 22px var(--cd)}
+
+/* ======================= PRICING ======================= */
+.plan{display:flex;flex-direction:column;gap:14px}
+.plan.hot{border-color:var(--c);box-shadow:0 0 34px var(--cd)}
+.plan .badge{position:absolute;top:14px;right:14px}
+.plan .price{display:flex;align-items:baseline;gap:6px;font:900 clamp(38px,5vw,54px)/1 var(--f-d);color:var(--w);text-shadow:0 0 24px var(--cd)}
+.plan .price span{font:700 .6em var(--f-b);color:var(--c)}
+.plan .price small{font:12px var(--f-m);color:var(--mut);letter-spacing:.14em;text-shadow:none}
+.plan .list{flex:1}
+.plan.sel{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--panel))}
+.cart{display:grid;gap:8px;margin:14px 0}
+.cart .ci{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--cd);background:var(--cdd);font:15px var(--f-m)}
+.cart .ci b{color:var(--c);font-weight:400}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--c);padding-top:14px;margin-top:6px}
+.total b{font:900 34px var(--f-d);text-shadow:0 0 20px var(--cd)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.steps .panel:before{content:none}
+.steps .st{font:900 34px var(--f-d);color:var(--c);opacity:.9;margin-bottom:6px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.holopage{grid-template-columns:260px 1fr 300px}
+@media(max-width:1000px){.holopage{grid-template-columns:1fr}.holopick{grid-template-columns:repeat(3,1fr)}.holopick small{display:none}}
+.holo[data-holo=cube] .obj{transform:rotateX(calc(var(--rx) - 18deg)) rotateY(var(--ry))}

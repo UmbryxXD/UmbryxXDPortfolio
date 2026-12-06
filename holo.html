@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holo Projector // Umbryx Products</title>
+<meta name="description" content="Interactive holograms of Zenvyx, Zenvyx AI and Jarvis.">
+<meta name="theme-color" content="#02070b">
+<meta property="og:title" content="Holo Projector // Umbryx Products"><meta property="og:description" content="Interactive holograms of Zenvyx, Zenvyx AI and Jarvis."><meta property="og:image" content="assets/img/zenvyx-logo.png">
+<link rel="icon" id="fav" href="assets/img/favicon-cyan.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script>/* set theme + intro state before first paint */
+(function(){try{if(localStorage.getItem('ux-mode')==='red')document.documentElement.setAttribute('data-mode','red')}catch(e){}
+try{if(!sessionStorage.getItem('ux-booted')&&!/[?&]noboot/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('booting')}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="holo">
+<main id="main">
+<section class="pagehead"><div class="wrap">
+<div class="crumb"><b>UMBRYX</b> // SYS-12 / HOLO PROJECTOR</div>
+<h1 class="rv">Holo <span class="hl">projector</span></h1><p class="lead rv">Pick a product and watch the particles reform into it. Move your mouse through the hologram to disturb it.</p></div></section>
+<section class="sec"><div class="wrap"><div class="marks rv holopage">
+ <div class="holopick" id="hp"></div>
+ <div style="position:relative"><div class="holo" id="holo" data-holo="none" aria-label="Interactive 3D product hologram made of particles"></div>
+  <div class="hcall l" style="top:22%" id="c1"></div><div class="hcall r" style="top:38%" id="c2"></div><div class="hcall l" style="top:62%" id="c3"></div></div>
+ <div class="panel" id="hinfo"><span class="tagline" id="hk"></span><h3 id="hn" style="font-size:24px"></h3><p id="hd" style="margin:10px 0 16px"></p><ul class="list" id="hf" style="margin-bottom:18px"></ul><div id="hb"></div></div>
+</div></div></section>
+
+</main>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/holo3d.js"></script>
+<script>
+const INV="https://discord.com/oauth2/authorize?client_id=1557282550869663756";
+const H=[
+ {k:'logo',n:'Zenvyx',tag:'Public · Discord bot',d:'The all-in-one bot, projected. Moderation, music, fun and server management in one core.',f:['600+ commands','Modular cogs','Live and ready'],c:['CMD 600+','COGS MODULAR','STATUS LIVE'],b:'<a class="btn solid sm" href="'+INV+'" target="_blank" rel="noopener">Add to Discord ↗</a>'},
+ {k:'ai',n:'Zenvyx AI',tag:'Private · AI chatbot',d:'A neural sphere, every node a thought. A chatbot you can also talk to out loud.',f:['AI chatbot','Voice assistant','Built for Discord'],c:['NEURAL NET','VOICE ENABLED','STATUS PRIVATE'],b:'<a class="btn sm" href="projects.html">See the armory</a>'},
+ {k:'cube',n:'Jarvis',tag:'Private · PC assistant',d:'A containment cube around the core: chats, automates tasks and controls the PC.',f:['PC automation','PC control','Voice assistant'],c:['CORE ONLINE','AUTOMATION','STATUS PRIVATE'],b:'<a class="btn sm" href="jarvis.html">Inside the core</a>'}];
+const hp=document.getElementById('hp'),ho=document.getElementById('holo'),$id=i=>document.getElementById(i);
+hp.innerHTML=H.map((h,i)=>`<button data-i="${i}"><i>0${i+1}</i><span><b>${h.n}</b><small>${h.tag}</small></span></button>`).join('');
+let eng=null;
+function sel(i){const h=H[i];UX.$$('button',hp).forEach((b,j)=>b.classList.toggle('on',j===i));UX.holoMount(ho,'none');if(!eng)eng=Holo3D.create(ho);else eng.morph(h.k);
+ $id('hk').textContent='// '+h.tag;$id('hn').textContent=h.n;$id('hd').textContent=h.d;$id('hf').innerHTML=h.f.map(x=>'<li>'+x+'</li>').join('');$id('hb').innerHTML=h.b;$id('c1').textContent=h.c[0];$id('c2').textContent=h.c[1];$id('c3').textContent=h.c[2]}
+hp.onclick=e=>{const b=e.target.closest('button');if(b){UX.Snd.click();UX.Snd.whoosh();sel(+b.dataset.i)}};sel(0);
+</script>
+</body>
+</html>
